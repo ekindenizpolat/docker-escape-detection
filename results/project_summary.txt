@@ -1,0 +1,50 @@
+
+DOCKER CONTAINER ESCAPE DETECTION - PROJECT SUMMARY
+
+Dataset:
+- Original dataset shape: (61297, 6)
+- Dataset shape after duplicate removal: (48142, 17)
+- Target variable: IsSafe
+- Positive class: Safe (1)
+- Negative class: Vulnerable (0)
+
+Preprocessing:
+- Duplicate records were removed.
+- ContainerName was excluded to reduce direct label leakage.
+- Raw text columns were converted into numerical statistical features.
+- Stratified train-test split was applied.
+
+Feature Groups:
+1. Capability Features:
+['AddedCapabilityCount', 'DroppedCapabilityCount', 'NetCapabilityCount', 'TotalCapabilityCount']
+
+2. System Call Features:
+['SystemCallCount', 'UniqueSystemCallCount', 'SystemCallDiversity']
+
+3. Return Value Features:
+['ReturnValueCount', 'UniqueReturnValueCount', 'ReturnValueDiversity']
+
+Models:
+- Logistic Regression
+- K-Nearest Neighbors
+- Naive Bayes
+- SVM
+- Random Forest
+
+Best Model:
+- Model: Random Forest
+- Accuracy: 0.9999
+- Precision: 0.9999
+- Recall: 1.0000
+- F1-Score: 0.9999
+- ROC-AUC: 1.0000
+
+Generated PNG Files:
+- 01_class_distribution.png
+- 02_feature_means_by_class.png
+- 03_roc_curve_comparison.png
+- 04_all_metrics_grouped_bar.png
+- 05_model_performance_heatmap.png
+- 06_combined_confusion_matrices.png
+- Individual confusion matrices for each model
+- Separate metric comparison charts
